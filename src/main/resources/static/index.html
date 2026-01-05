@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+	<h1>Hospital Management System</h1>
+	
+	<div class="tabs">
+		<input type="radio" name="tab" id="tab1" checked>
+		<input type="radio" name="tab" id="tab2">
+		<input type="radio" name="tab" id="tab3">
+		
+		<div class="tab-labels">
+			<label for="tab1">Doctors</label>
+			<label for="tab2">Patients</label>
+			<label for="tab3">Appointments</label>
+		</div>
+		
+		<div class="tab-content" id="content1">
+			<h2>Doctors</h2>
+			
+			<div class="doctor-filter">
+        		<label>Filter by Clinic:</label>
+		        <select id="clinicFilterSelect">
+		            <option value="">All Clinics</option>
+		        </select>
+        		<button onclick="loadDoctorsByClinic()">Show Doctors</button>
+    		</div>
+
+    		<div id="doctorList" class="card-container"></div>
+						
+			<div class="form-card">
+				<h3>Add Doctor</h3>
+				<div class="form-input-group">
+					<input type="text" id="docName" placeholder="Name">
+					
+					<input type="text" id="docSurname" placeholder="Surname">
+					<select id="clinicSelect">
+						<option value="">Select Clinic</option>
+					</select>
+					<button onclick="addDoctor()">Save Doctor</button>
+				</div>
+			</div>
+		</div>
+		
+		<div class="tab-content" id="content2">
+			<h2>Patients</h2>
+			<button onclick="togglePatients()">Show Patients</button>
+			<div id="patientList" class="card-container"></div>
+			
+			<div class="form-card">
+				<h3>Add Patient</h3>
+				<div class="form-input-group">
+					<input type="text" id="patName" placeholder="Name">
+					<input type="text" id="patSurname" placeholder="Surname">
+					<input type="number" id="patTc" placeholder="TC Number">
+					<input type="number" id="patPhone" placeholder="Phone">
+					<button onclick="addPatient()">Save Patient</button>
+				</div>
+			</div>
+		</div>
+		
+		<div class="tab-content" id="content3">
+			<h2>Appointments</h2>
+		
+		    <div class="sub-tabs">
+		        <input type="radio" name="appointmentTab" id="tabByDoctor" checked>
+		        <input type="radio" name="appointmentTab" id="tabByPatient">
+		
+		        <div class="sub-tab-labels">
+		            <label for="tabByDoctor">By Doctor</label>
+		            <label for="tabByPatient">By Patient</label>
+		        </div>
+		
+		        <!-- By Doctor -->
+		        <div class="sub-tab-content" id="subContentDoctor">
+		            <div class="appointment-filter">
+		                <label>Filter by Doctor:</label>
+		                <select id="appointmentDoctorFilterSelect">
+		                    <option value="">All Doctors</option>
+		                </select>
+		                <button onclick="loadAppointmentsByDoctor()">Show</button>
+		            </div>
+		        </div>
+		
+		        <!-- By Patient -->
+		        <div class="sub-tab-content" id="subContentPatient">
+		            <div class="appointment-filter">
+		                <label>Filter by Patient:</label>
+		                <select id="appointmentPatientFilterSelect">
+		                    <option value="">All Patients</option>
+		                </select>
+		                <button onclick="loadAppointmentsByPatient()">Show</button>
+		            </div>
+		        </div>
+		    </div>
+
+		    <div id="appointmentList" class="card-container"></div>
+			
+			<div class="form-card">
+				<h3>Create Appointment</h3>
+				<div class="form-input-group">
+					<label>Doctor:</label>
+					<select id="doctorSelect"></select>
+					<label>Patient:</label>
+					<select id="patientSelect"></select>
+					<label>Date:</label>
+					<input type="datetime-local" id="appointmentDate">
+					<button onclick="createAppointment()">Save Appointment</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<script src="app.js"></script>
+	</body>
+</html>
